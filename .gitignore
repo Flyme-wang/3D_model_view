@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Abaqus
+*.odb
+*.cae
+*.rec
+*.rpy*
+*.log
+*.exception
+*.023
+*.abq
+*.pac
+*.SMABulk
+*.SIM
+*.stt
+*.res
+*.abq
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
