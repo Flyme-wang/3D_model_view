@@ -1,6 +1,6 @@
 # 3D Model View — Abaqus/CAE Plugin
 
-A lightweight Abaqus/CAE plugin that applies a **mesh-independent XY crop** and a **repeatable camera orientation** to any open ODB, giving you a consistent, publication-ready viewpoint every time.
+A lightweight Abaqus/CAE plugin that applies a **mesh-independent XY crop** and **repeatable selectable camera views** to any open ODB, giving you a consistent, publication-ready viewpoint every time.
 
 > **Compatibility:** Abaqus/CAE **2024 and later** (tested on 2024).
 
@@ -9,8 +9,9 @@ A lightweight Abaqus/CAE plugin that applies a **mesh-independent XY crop** and 
 ## ✨ Features
 
 - **Mesh-independent cropping** — elements are classified by their centroid against the global XY bounding box, so the crop stays stable across remeshing and adaptive mesh refinement.
-- **One-click standard view** — apply a fixed oblique top-front camera orientation with automatic view fitting.
+- **Seven camera views** — choose the original oblique view or XY, YX, XZ, ZX, YZ, and ZY engineering-axis views.
 - **Deformed-shape contour mode** — automatically switches the viewport to `CONTOURS_ON_DEF` so results are shown on the deformed configuration.
+- **Readable colorbar** — applies Arial Bold 17 to the complete colorbar (variable information, units, and tick labels).
 - **Named profiles** — save and reload custom crop ratios and camera directions to `%APPDATA%\3DModelView\profiles.json`.
 - **Non-destructive** — never opens a `.cae`, modifies the model, writes to the ODB, or submits a job. Reuses the active ODB when possible.
 
@@ -51,6 +52,29 @@ A lightweight Abaqus/CAE plugin that applies a **mesh-independent XY crop** and 
 
 If the path already exists in `session.odbs`, the plugin reuses the open object; otherwise it opens the file read-only.
 
+### Choose a view orientation
+
+Choose `Standard (oblique)`, `XY`, `YX`, `XZ`, `ZX`, `YZ`, or `ZY` from the
+**View orientation** dropdown, then click **Apply Standard View** or
+**Recompute Region**. Choosing an item does not immediately refresh the ODB,
+which avoids unnecessary processing while browsing the menu.
+
+The first letter is the positive horizontal screen axis and the second letter
+is the positive vertical screen axis:
+
+| View | Screen right | Screen up | Looking from |
+|---|---|---|---|
+| **XY** | +X | +Y | +Z |
+| **YX** | +Y | +X | −Z |
+| **XZ** | +X | +Z | −Y |
+| **ZX** | +Z | +X | +Y |
+| **YZ** | +Y | +Z | +X |
+| **ZY** | +Z | +Y | −X |
+
+`Standard (oblique)` preserves the original version 1 camera orientation.
+Saved profiles store camera vectors, so existing version 1 profiles remain
+compatible and new profiles retain the selected view.
+
 ---
 
 ## ✂️ Default Crop Rule
@@ -73,11 +97,15 @@ You can adjust the two ratios and save them as a named profile.
 
 | Button | Action |
 |---|---|
-| **Apply Standard View** | Apply current ratios, the fixed viewing direction, and auto-fit. |
+| **Apply Standard View** | Apply current ratios, the selected view orientation, and auto-fit. |
 | **Recompute Region** | Recalculate the display group against the current ODB mesh. |
 | **Restore Full Model** | Restore all elements of the current ODB and fit the view. |
 | **Save Profile** | Save the current ratios under the entered profile name (built-in profile cannot be overwritten). |
 | **Load Profile** | Load and apply a saved profile by name. |
+
+Applying the standard view, recomputing the crop, or loading a profile sets the
+complete colorbar to **Arial Bold 17**. Result variables, invariants, steps, and
+frames still use Abaqus/CAE's native controls and are not changed by the plugin.
 
 ---
 
@@ -136,6 +164,8 @@ To also remove saved profiles, delete `%APPDATA%\3DModelView`.
 │   ├── before_full_model.png
 │   ├── after_standard_view.png
 │   └── plugin_dialog.png
+├── tests/                         # Abaqus-independent regression tests
+├── CHANGELOG.md
 └── README.md
 ```
 

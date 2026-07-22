@@ -57,6 +57,28 @@ class ModelView3DDB(AFXDataDialog):
             ModelView3DDB.onCmdBrowse,
         )
 
+        view_box = FXGroupBox(
+            self,
+            "View orientation",
+            FRAME_GROOVE | LAYOUT_FILL_X,
+        )
+        view_combo = AFXComboBox(
+            view_box,
+            24,
+            7,
+            "Orientation:",
+            form.viewNameKw,
+            0,
+        )
+        view_combo.setEditable(False)
+        view_combo.appendItem(text="Standard (oblique)")
+        view_combo.appendItem(text="XY")
+        view_combo.appendItem(text="YX")
+        view_combo.appendItem(text="XZ")
+        view_combo.appendItem(text="ZX")
+        view_combo.appendItem(text="YZ")
+        view_combo.appendItem(text="ZY")
+
         crop_box = FXGroupBox(
             self,
             "Mesh-independent XY crop",

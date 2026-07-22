@@ -23,6 +23,12 @@ class ModelView3DForm(AFXForm):
             True,
         )
         self.odbPathKw = AFXStringKeyword(self.cmd, "odb_path", True, "")
+        self.viewNameKw = AFXStringKeyword(
+            self.cmd,
+            "view_name",
+            True,
+            "Standard (oblique)",
+        )
         self.xMaxRatioKw = AFXFloatKeyword(
             self.cmd, "x_max_ratio", True, 0.5
         )
