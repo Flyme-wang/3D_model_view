@@ -22,10 +22,10 @@ toolset.registerGuiMenuButton(
         "Visualization",
         "Optimization",
     ),
-    version="1.0.0",
+    version="2.0.0",
     author="Flyme-wang",
     description=(
-        "Apply a mesh-independent upper-left XY crop and repeatable camera "
-        "orientation to an active or selected ODB. Compatible with Abaqus/CAE 2024+."
+        "Apply a mesh-independent upper-left XY crop and selectable camera views "
+        "to an active or selected ODB. Compatible with Abaqus/CAE 2024+."
     ),
 )
