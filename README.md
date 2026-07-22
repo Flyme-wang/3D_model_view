@@ -11,6 +11,7 @@ A lightweight Abaqus/CAE plugin that applies a **mesh-independent XY crop** and 
 - **Mesh-independent cropping** — elements are classified by their centroid against the global XY bounding box, so the crop stays stable across remeshing and adaptive mesh refinement.
 - **One-click standard view** — apply a fixed oblique top-front camera orientation with automatic view fitting.
 - **Deformed-shape contour mode** — automatically switches the viewport to `CONTOURS_ON_DEF` so results are shown on the deformed configuration.
+- **Readable colorbar** — applies Arial Bold 16 to the complete colorbar (variable information, units, and tick labels).
 - **Named profiles** — save and reload custom crop ratios and camera directions to `%APPDATA%\3DModelView\profiles.json`.
 - **Non-destructive** — never opens a `.cae`, modifies the model, writes to the ODB, or submits a job. Reuses the active ODB when possible.
 
@@ -78,6 +79,10 @@ You can adjust the two ratios and save them as a named profile.
 | **Restore Full Model** | Restore all elements of the current ODB and fit the view. |
 | **Save Profile** | Save the current ratios under the entered profile name (built-in profile cannot be overwritten). |
 | **Load Profile** | Load and apply a saved profile by name. |
+
+Applying the standard view, recomputing the crop, or loading a profile sets the
+complete colorbar to **Arial Bold 16**. Result variables still use Abaqus/CAE's
+native Field Output dropdown and are not changed by the plugin.
 
 ---
 

@@ -31,6 +31,7 @@ except (ImportError, ValueError):
 
 
 _SELECTION_CACHE = {}
+COLORBAR_FONT = "-*-arial-bold-r-normal-*-*-160-*-*-p-*-*-*"
 
 
 def get_displayed_odb(viewport):
@@ -181,6 +182,11 @@ def _set_camera(viewport, odb, direction, camera_up, fit_view=True):
         viewport.view.fitView()
 
 
+def _set_colorbar_style(viewport):
+    """Set the complete viewport legend/colorbar text to Arial Bold 16 pt."""
+    viewport.viewportAnnotationOptions.setValues(legendFont=COLORBAR_FONT)
+
+
 def apply_view(
     use_active=True,
     odb_path="",
@@ -202,6 +208,7 @@ def apply_view(
         viewport.odbDisplay.display.setValues(plotState=(contours_on_def,))
     except Exception:
         pass
+    _set_colorbar_style(viewport)
     _set_camera(viewport, odb, direction, camera_up, fit_view)
     message = "3D Model View applied to {0}: {1} elements retained.".format(
         getattr(odb, "name", getattr(odb, "path", "active ODB")),
