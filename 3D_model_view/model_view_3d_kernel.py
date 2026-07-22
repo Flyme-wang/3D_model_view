@@ -7,11 +7,13 @@ import os
 try:
     from .model_view_3d_core import (
         BUILTIN_PROFILE_NAME,
+        DEFAULT_VIEW_NAME,
         default_profile,
         default_profile_path,
         load_profiles,
         make_profile,
         normalize_vector,
+        resolve_view,
         save_profile,
         select_upper_left,
         validate_ratios,
@@ -19,11 +21,13 @@ try:
 except (ImportError, ValueError):
     from model_view_3d_core import (
         BUILTIN_PROFILE_NAME,
+        DEFAULT_VIEW_NAME,
         default_profile,
         default_profile_path,
         load_profiles,
         make_profile,
         normalize_vector,
+        resolve_view,
         save_profile,
         select_upper_left,
         validate_ratios,
@@ -31,7 +35,7 @@ except (ImportError, ValueError):
 
 
 _SELECTION_CACHE = {}
-COLORBAR_FONT = "-*-arial-bold-r-normal-*-*-160-*-*-p-*-*-*"
+COLORBAR_FONT = "-*-arial-bold-r-normal-*-*-170-*-*-p-*-*-*"
 
 
 def get_displayed_odb(viewport):
@@ -183,7 +187,7 @@ def _set_camera(viewport, odb, direction, camera_up, fit_view=True):
 
 
 def _set_colorbar_style(viewport):
-    """Set the complete viewport legend/colorbar text to Arial Bold 16 pt."""
+    """Set the complete viewport legend/colorbar text to Arial Bold 17 pt."""
     viewport.viewportAnnotationOptions.setValues(legendFont=COLORBAR_FONT)
 
 
@@ -195,12 +199,13 @@ def apply_view(
     direction=None,
     camera_up=None,
     fit_view=True,
+    view_name=DEFAULT_VIEW_NAME,
 ):
     session_object, dgo, contours_on_def = _abaqus_api()
     viewport, odb = resolve_odb(use_active, odb_path, session_object)
-    profile = default_profile()
-    direction = profile["camera_direction"] if direction is None else direction
-    camera_up = profile["camera_up"] if camera_up is None else camera_up
+    preset_direction, preset_up = resolve_view(view_name)
+    direction = preset_direction if direction is None else direction
+    camera_up = preset_up if camera_up is None else camera_up
     selected, _, bounds = compute_label_groups(odb, x_max_ratio, y_min_ratio)
     leaf = dgo.LeafFromModelElemLabels(elementLabels=selected)
     viewport.odbDisplay.displayGroup.replace(leaf=leaf)
@@ -254,14 +259,15 @@ def save_named_profile(
     fit_view=True,
     overwrite=False,
     path=None,
+    view_name=DEFAULT_VIEW_NAME,
 ):
-    base = default_profile()
+    preset_direction, preset_up = resolve_view(view_name)
     profile = make_profile(
         name,
         x_max_ratio,
         y_min_ratio,
-        base["camera_direction"] if direction is None else direction,
-        base["camera_up"] if camera_up is None else camera_up,
+        preset_direction if direction is None else direction,
+        preset_up if camera_up is None else camera_up,
         fit_view,
     )
     path = default_profile_path() if path is None else path
@@ -288,6 +294,7 @@ def dispatch_action(
     x_max_ratio=0.5,
     y_min_ratio=0.5,
     profile_name=BUILTIN_PROFILE_NAME,
+    view_name=DEFAULT_VIEW_NAME,
 ):
     action = str(action).strip().lower()
     allowed = ("apply", "recompute", "restore", "save", "load")
@@ -299,6 +306,7 @@ def dispatch_action(
             odb_path=odb_path,
             x_max_ratio=x_max_ratio,
             y_min_ratio=y_min_ratio,
+            view_name=view_name,
         )
     if action == "restore":
         return restore_full(use_active=bool(use_active), odb_path=odb_path)
@@ -307,6 +315,7 @@ def dispatch_action(
             profile_name,
             x_max_ratio,
             y_min_ratio,
+            view_name=view_name,
         )
         message = "3D Model View profile saved: {0}".format(saved["name"])
         print(message)
