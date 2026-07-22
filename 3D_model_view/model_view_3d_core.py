@@ -17,6 +17,17 @@ DEFAULT_CAMERA_POSITION = (540.152, -48.8842, 236.981)
 DEFAULT_CAMERA_TARGET = (77.445, 321.428, 65.2092)
 DEFAULT_CAMERA_UP = (-0.0429903, 0.375695, 0.925746)
 
+DEFAULT_VIEW_NAME = "Standard (oblique)"
+VIEW_NAMES = (DEFAULT_VIEW_NAME, "XY", "YX", "XZ", "ZX", "YZ", "ZY")
+VIEW_PRESETS = {
+    "XY": ((0.0, 0.0, -1.0), (0.0, 1.0, 0.0)),
+    "YX": ((0.0, 0.0, 1.0), (1.0, 0.0, 0.0)),
+    "XZ": ((0.0, 1.0, 0.0), (0.0, 0.0, 1.0)),
+    "ZX": ((0.0, -1.0, 0.0), (1.0, 0.0, 0.0)),
+    "YZ": ((-1.0, 0.0, 0.0), (0.0, 0.0, 1.0)),
+    "ZY": ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0)),
+}
+
 
 def validate_ratios(x_max_ratio, y_min_ratio):
     try:
@@ -81,6 +92,19 @@ def camera_direction(camera_position, camera_target):
     return normalize_vector(
         tuple(target - position for position, target in zip(camera_position, camera_target))
     )
+
+
+def resolve_view(name):
+    clean_name = str(name).strip()
+    if clean_name == DEFAULT_VIEW_NAME:
+        return (
+            camera_direction(DEFAULT_CAMERA_POSITION, DEFAULT_CAMERA_TARGET),
+            normalize_vector(DEFAULT_CAMERA_UP),
+        )
+    if clean_name not in VIEW_PRESETS:
+        raise ValueError("Unknown view orientation: {0}".format(clean_name))
+    direction, camera_up = VIEW_PRESETS[clean_name]
+    return normalize_vector(direction), normalize_vector(camera_up)
 
 
 def make_profile(
